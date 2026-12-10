@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   MedSync | Hospital Pharmacy Inventory Intelligence
+  </title>
+  <link href="styles.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <div id="app">
+   <aside class="sidebar">
+    <div class="logo">
+     <div class="logo-icon">
+      ✚
+     </div>
+     <div>
+      <strong>
+       MedSync
+      </strong>
+      <small>
+       Inventory Intelligence
+      </small>
+     </div>
+    </div>
+    <div>
+     <p class="navlabel">
+      Workspace
+     </p>
+     <nav class="menu">
+      <button class="navbtn active" data-tab="overview">
+       <span class="navico">
+        ▦
+       </span>
+       Overview
+      </button>
+      <button class="navbtn" data-tab="transfers">
+       <span class="navico">
+        ⇄
+       </span>
+       Transfer Engine
+      </button>
+      <button class="navbtn" data-tab="purchasing">
+       <span class="navico">
+        ▥
+       </span>
+       Purchase Planner
+      </button>
+      <button class="navbtn" data-tab="model">
+       <span class="navico">
+        ◇
+       </span>
+       Method &amp; Safety
+      </button>
+     </nav>
+    </div>
+    <div class="sidefooter">
+     <b>
+      Research prototype
+     </b>
+     <br/>
+     Standalone browser application.
+     <br/>
+     Synthetic data only.
+     <br/>
+     <br/>
+     <span class="brandline">
+     </span>
+    </div>
+   </aside>
+   <main class="main">
+    <div class="top">
+     <div class="breadcrumb">
+      MedSync /
+      <b id="crumb">
+       Overview
+      </b>
+     </div>
+     <div class="topright">
+      <span class="pill demo">
+       ◉ DEMO DATA ONLY
+      </span>
+      <span class="pill ok">
+       ● Simulation online
+      </span>
+      <button class="reset" id="reset">
+       ↻ Reset demo
+      </button>
+     </div>
+    </div>
+    <section id="overview">
+     <div class="headingline">
+      <div>
+       <div class="eyebrow">
+        Hospital pharmacy operations
+       </div>
+       <h1>
+        Inventory intelligence, without the busywork.
+       </h1>
+       <p class="subtext">
+        One view of hospital inventory. Faster shortage response. Smarter replenishment suggestions.
+       </p>
+      </div>
+     </div>
+     <div class="banner">
+      <span class="sym">
+       ✧
+      </span>
+      <div>
+       <b>
+        From fragmented reports to actionable recommendations
+       </b>
+       <p>
+        Explore a simulated medication shortage, then review a proposed inter-unit transfer or replenishment plan. Every recommendation remains subject to human approval.
+       </p>
+      </div>
+      <button class="btn" onclick="navigate('transfers')">
+       Explore demo →
+      </button>
+     </div>
+     <div class="grid kpis">
+      <div class="card kpi">
+       <div class="kpi-top">
+        Unit stockouts
+        <span class="kpi-icon">
+         !
+        </span>
+       </div>
+       <div class="kpi-value" id="k1">
+        —
+       </div>
+       <div class="kpi-desc">
+        Excluding central pharmacy
+       </div>
+      </div>
+      <div class="card kpi">
+       <div class="kpi-top">
+        Transfer opportunities
+        <span class="kpi-icon">
+         ⇄
+        </span>
+       </div>
+       <div class="kpi-value" id="k2">
+        —
+       </div>
+       <div class="kpi-desc">
+        Same-product, available surplus
+       </div>
+      </div>
+      <div class="card kpi">
+       <div class="kpi-top">
+        Reorder suggestions
+        <span class="kpi-icon">
+         ↻
+        </span>
+       </div>
+       <div class="kpi-value" id="k3">
+        —
+       </div>
+       <div class="kpi-desc">
+        Central pharmacy stock position
+       </div>
+      </div>
+      <div class="card kpi">
+       <div class="kpi-top">
+        Review-required items
+        <span class="kpi-icon">
+         ♧
+        </span>
+       </div>
+       <div class="kpi-value" id="k4">
+        —
+       </div>
+       <div class="kpi-desc">
+        Restricted or storage-sensitive
+       </div>
+      </div>
+     </div>
+     <div class="grid split">
+      <div class="card">
+       <div class="section-title">
+        <h2>
+         Live shortage watchlist
+         <span class="chip gray">
+          SIMULATED
+         </span>
+        </h2>
+        <button class="plainlink" onclick="navigate('transfers')">
+         Analyze transfers →
+        </button>
+       </div>
+       <div class="tablewrap">
+        <table>
+         <thead>
+          <tr>
+           <th>
+            Medication
+           </th>
+           <th>
+            Location
+           </th>
+           <th>
+            On hand
+           </th>
+           <th>
+            Status
+           </th>
+          </tr>
+         </thead>
+         <tbody id="watchrows">
+         </tbody>
+        </table>
+       </div>
+      </div>
+      <div class="card">
+       <div class="section-title">
+        <h2>
+         Illustrative weekly demand
+        </h2>
+        <span class="sourcetab">
+         NETWORK UNITS
+        </span>
+       </div>
+       <div class="chart-bars" id="demandchart">
+       </div>
+       <p class="smallmuted">
+        Seven example daily dispensing volumes. These are synthetic figures, not historical hospital records or validated forecasts.
+       </p>
+       <div class="statline">
+        <span class="smallmuted">
+         Workflow coverage
+        </span>
+        <b>
+         Shortage → decision → approval
+        </b>
+       </div>
+       <div class="statline">
+        <span class="smallmuted">
+         Data integration
+        </span>
+        <b>
+         Simulated consolidated feed
+        </b>
+       </div>
+      </div>
+     </div>
+    </section>
+    <section class="hidden" id="transfers">
+     <div class="headingline">
+      <div>
+       <div class="eyebrow">
+        Scenario 01 / shortage response
+       </div>
+       <h1>
+        Smart transfer engine
+       </h1>
+       <p class="subtext">
+        Find an eligible source for a unit shortage without depleting another unit's protected stock.
+       </p>
+      </div>
+     </div>
+     <div class="callout">
+      <span class="tag">
+       The real-world problem
+      </span>
+      <h2>
+       Stop searching for reports by hand
+      </h2>
+      <p>
+       When a hospital unit runs out and the central pharmacy is also empty, staff must search multiple inventory systems for available medication. This program analyzes that same information to suggest an efficient source and shows its reasoning.
+      </p>
+     </div>
+     <div class="card">
+      <h2>
+       Run a shortage scenario
+      </h2>
+      <div class="formgrid">
+       <div class="field">
+        <label for="unit">
+         Unit needing medication
+        </label>
+        <select id="unit">
+        </select>
+       </div>
+       <div class="field">
+        <label for="med">
+         Medication / exact SKU
+        </label>
+        <select id="med">
+        </select>
+       </div>
+       <div class="field">
+        <label for="qty">
+         Requested units
+        </label>
+        <input id="qty" max="10000" min="1" type="number" value="30"/>
+       </div>
+       <button class="btn" id="analyze">
+        Analyze supply →
+       </button>
+      </div>
+      <div aria-live="polite" class="result" id="transferResult">
+       <div class="resulthead">
+        <b>
+         Ready to analyze
+        </b>
+       </div>
+       <div class="resultbody">
+        <p class="smallmuted">
+         Try ICU, Acetaminophen 500 mg tablet, quantity 30. Central Pharmacy is out of stock, but another unit has transferable surplus.
+        </p>
+       </div>
+      </div>
+     </div>
+     <div class="grid two" style="margin-top:17px">
+      <div class="card">
+       <h2>
+        Decision logic
+       </h2>
+       <div class="logiclist">
+        <div class="logicitem">
+         <span class="logicnum">
+          1
+         </span>
+         <span>
+          Match the exact medication, strength, formulation, and inventory unit.
+         </span>
+        </div>
+        <div class="logicitem">
+         <span class="logicnum">
+          2
+         </span>
+         <span>
+          Check central pharmacy; then assess other units' available surplus after protected minimums and reserved quantities.
+         </span>
+        </div>
+        <div class="logicitem">
+         <span class="logicnum">
+          3
+         </span>
+         <span>
+          Exclude restricted items and display a transfer suggestion with any remaining shortage.
+         </span>
+        </div>
+        <div class="logicitem">
+         <span class="logicnum">
+          4
+         </span>
+         <span>
+          Require a trained staff member to verify product, lot, expiry, custody, storage, and destination before moving stock.
+         </span>
+        </div>
+       </div>
+      </div>
+      <div class="card">
+       <h2>
+        Simulated audit trail
+       </h2>
+       <div class="audit" id="audit">
+       </div>
+      </div>
+     </div>
+    </section>
+    <section class="hidden" id="purchasing">
+     <div class="headingline">
+      <div>
+       <div class="eyebrow">
+        Scenario 02 / purchase optimization
+       </div>
+       <h1>
+        Purchase planner
+       </h1>
+       <p class="subtext">
+        Convert demand history and supplier lead time into transparent reorder proposals.
+       </p>
+      </div>
+     </div>
+     <div class="grid kpis" style="grid-template-columns:repeat(3,1fr)">
+      <div class="card kpi">
+       <div class="kpi-top">
+        Items below reorder point
+       </div>
+       <div class="kpi-value" id="p1">
+        —
+       </div>
+       <div class="kpi-desc">
+        Central pharmacy
+       </div>
+      </div>
+      <div class="card kpi">
+       <div class="kpi-top">
+        Proposed purchase units
+       </div>
+       <div class="kpi-value" id="p2">
+        —
+       </div>
+       <div class="kpi-desc">
+        Rounded to purchase packs
+       </div>
+      </div>
+      <div class="card kpi">
+       <div class="kpi-top">
+        Illustrative proposal value
+       </div>
+       <div class="kpi-value" id="p3">
+        —
+       </div>
+       <div class="kpi-desc">
+        Based on synthetic unit costs
+       </div>
+      </div>
+     </div>
+     <div class="card">
+      <div class="section-title">
+       <h2>
+        Replenishment recommendations
+       </h2>
+       <span class="chip gray">
+        STAFF APPROVAL REQUIRED
+       </span>
+      </div>
+      <div class="tablewrap">
+       <table>
+        <thead>
+         <tr>
+          <th>
+           Medication
+          </th>
+          <th>
+           On hand
+          </th>
+          <th>
+           On order
+          </th>
+          <th>
+           Reorder point
+          </th>
+          <th>
+           Target level
+          </th>
+          <th>
+           Propose order
+          </th>
+          <th>
+          </th>
+         </tr>
+        </thead>
+        <tbody id="orderrows">
+        </tbody>
+       </table>
+      </div>
+      <div class="footnote">
+       A proposed order modifies only this browser simulation. It does not place a purchase order, reserve inventory, contact a supplier, or connect to a hospital system.
+      </div>
+     </div>
+     <div class="grid two" style="margin-top:17px">
+      <div class="card">
+       <h2>
+        Simple, explainable model
+       </h2>
+       <div class="formula">
+        <em>
+         Reorder point
+        </em>
+        = (daily use × lead days) + safety stock
+        <br/>
+        <em>
+         Target level
+        </em>
+        = (daily use × [lead + review days]) + safety stock
+        <br/>
+        <em>
+         Order quantity
+        </em>
+        = target level − (on hand + on order − reserved)
+        <br/>
+        Then round up to the supplier's pack size.
+       </div>
+       <p class="smallmuted">
+        This baseline uses illustrative averages. A production system would also account for variable demand, service levels, supplier shortages, recalls, expiration, storage, substitutions, and emergency reserves.
+       </p>
+      </div>
+      <div class="card">
+       <h2>
+        What a pharmacist can review
+       </h2>
+       <div class="logiclist">
+        <div class="logicitem">
+         <span class="logicnum">
+          ✓
+         </span>
+         <span>
+          Usage and supplier lead time, including changes over time.
+         </span>
+        </div>
+        <div class="logicitem">
+         <span class="logicnum">
+          ✓
+         </span>
+         <span>
+          Existing stock, pending orders, and current commitments.
+         </span>
+        </div>
+        <div class="logicitem">
+         <span class="logicnum">
+          ✓
+         </span>
+         <span>
+          Overstock risk from package-size constraints and shelf life.
+         </span>
+        </div>
+        <div class="logicitem">
+         <span class="logicnum">
+          ✓
+         </span>
+         <span>
+          Any regulated medications or unusual clinical circumstances.
+         </span>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section>
+    <section class="hidden" id="model">
+     <div class="headingline">
+      <div>
+       <div class="eyebrow">
+        Model transparency
+       </div>
+       <h1>
+        How MedSync works
+       </h1>
+       <p class="subtext">
+        An intentionally limited proof of concept: transparent logic first, sophisticated predictions later.
+       </p>
+      </div>
+     </div>
+     <div class="callout">
+      <span class="tag">
+       Product hypothesis
+      </span>
+      <h2>
+       The data may already exist. The decisions are still manual.
+      </h2>
+      <p>
+       MedSync illustrates how separate inventory feeds could be consolidated and used for actionable decision support. It does not claim all hospitals lack automation, and no existing pharmacy software has been connected.
+      </p>
+     </div>
+     <div class="gallery">
+      <div class="feature">
+       <div style="font-size:25px;color:#198f8d">
+        ▦
+       </div>
+       <b>
+        Unified inventory view
+       </b>
+       <p>
+        Normalize medication identifiers and quantity units across central pharmacy, dispensing cabinets, and purchasing systems.
+       </p>
+      </div>
+      <div class="feature">
+       <div style="font-size:25px;color:#198f8d">
+        ⇄
+       </div>
+       <b>
+        Decision support
+       </b>
+       <p>
+        Rank possible surplus locations after protecting each unit's minimum inventory and reserved stock.
+       </p>
+      </div>
+      <div class="feature">
+       <div style="font-size:25px;color:#198f8d">
+        ◫
+       </div>
+       <b>
+        Explainable planning
+       </b>
+       <p>
+        Use recent demand and supply lead time to calculate reorder thresholds and target inventory levels.
+       </p>
+      </div>
+     </div>
+     <div class="grid two" style="margin-top:18px">
+      <div class="card">
+       <h2>
+        Safety and human oversight
+       </h2>
+       <div class="logiclist">
+        <div class="logicitem">
+         <span class="logicnum">
+          1
+         </span>
+         <span>
+          Restricted and temperature-sensitive products receive a manual-review flag. The demo never auto-authorizes them.
+         </span>
+        </div>
+        <div class="logicitem">
+         <span class="logicnum">
+          2
+         </span>
+         <span>
+          Transfers and purchases require explicit user action, and remain simulations rather than real clinical transactions.
+         </span>
+        </div>
+        <div class="logicitem">
+         <span class="logicnum">
+          3
+         </span>
+         <span>
+          Production use would require facility-specific policies, barcoding, lot/expiry traceability, access controls, verified data feeds, and pharmacist-led validation.
+         </span>
+        </div>
+       </div>
+      </div>
+      <div class="card">
+       <h2>
+        What this prototype proves
+       </h2>
+       <div class="statline">
+        <span>
+         Interactive application
+        </span>
+        <span class="chip green">
+         Implemented
+        </span>
+       </div>
+       <div class="statline">
+        <span>
+         Transfer-recommendation rules
+        </span>
+        <span class="chip green">
+         Implemented
+        </span>
+       </div>
+       <div class="statline">
+        <span>
+         Min/max purchase calculations
+        </span>
+        <span class="chip green">
+         Implemented
+        </span>
+       </div>
+       <div class="statline">
+        <span>
+         Real EHR/ADC integration
+        </span>
+        <span class="chip amber">
+         Not implemented
+        </span>
+       </div>
+       <div class="statline">
+        <span>
+         Clinical safety validation
+        </span>
+        <span class="chip amber">
+         Not implemented
+        </span>
+       </div>
+       <div class="statline">
+        <span>
+         Predictive machine learning
+        </span>
+        <span class="chip amber">
+         Future work
+        </span>
+       </div>
+      </div>
+     </div>
+     <p class="footnote">
+    Synthetic, illustrative records. Not for clinical use, inventory ordering, or patient-care decisions.
+     </p>
+    </section>
+   </main>
+  </div>
+  <div aria-live="polite" class="toast hidden" id="toast">
+  </div>
+  <script src="app.js"></script>
+<script src="pocket.js"></script>
+  </script>
+ </body>
+</html>
+
